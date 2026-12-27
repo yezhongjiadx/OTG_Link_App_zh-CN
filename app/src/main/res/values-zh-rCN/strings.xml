@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="app_name">OTG Link</string>
+
+    <!-- 前台服务通知 -->
+    <string name="notification_channel">OTG 守护服务</string>
+    <string name="notification_title">OTG 始终保持开启</string>
+    <string name="notification_text">插入 USB-C 耳机即可直接使用</string>
+
+    <!-- 状态卡片 -->
+    <string name="status_on_title">OTG 已常开</string>
+    <string name="status_on_body">随时插入你的 USB-C 耳机，即插即用。</string>
+    <string name="status_temporary_title">OTG 当前已开启（临时）</string>
+    <string name="status_off_title">OTG 已关闭</string>
+    <string name="status_incomplete_body">完成下方步骤，使其保持自动常开。</string>
+    <string name="unsupported_title">暂不支持</string>
+    <string name="unsupported_body">%1$s %2$s 没有此应用所控制的 OTG 开关。目前支持：OPPO、Realme 和一加。</string>
+
+    <string name="setup_section">设置向导</string>
+    <string name="setup_progress" tools:ignore="PluralsCandidate">已完成 %1$d / %2$d</string>
+    <string name="footer_supported">适用于 OPPO、Realme 和一加手机</string>
+
+    <!-- 步骤 1：权限 -->
+    <string name="step_permission_title">一次性授权</string>
+    <string name="step_permission_done">已授予</string>
+    <string name="step_permission_todo">允许应用为你自动开启 OTG</string>
+    <string name="step_permission_guide_debugging">在手机上：开发者选项 → 开启 USB 调试</string>
+    <string name="step_permission_guide_debugging_oplus">在手机上：开发者选项 → 开启 USB 调试和“停用权限监控”</string>
+    <string name="step_permission_guide_connect">将手机连接到电脑</string>
+    <string name="step_permission_guide_run">运行下方命令</string>
+    <string name="action_copy_command">复制命令</string>
+    <string name="toast_copied">已复制</string>
+
+    <!-- 步骤 2：保持开启 -->
+    <string name="step_keeper_title">保持 OTG 常开</string>
+    <string name="step_keeper_blocked">请先完成步骤 1</string>
+    <string name="step_keeper_running">运行中。每当系统关闭 OTG 时会自动重新开启</string>
+    <string name="step_keeper_off">开启以启动</string>
+
+    <!-- 步骤 3：通知 -->
+    <string name="step_notification_title">通知权限</string>
+    <string name="step_notification_done">已允许</string>
+    <string name="step_notification_todo">安卓会关闭没有通知的后台应用</string>
+    <string name="action_allow_notification">允许通知</string>
+
+    <!-- 步骤 4：电池优化 -->
+    <string name="step_battery_title">电池优化</string>
+    <string name="step_battery_done">已对此应用关闭优化</string>
+    <string name="step_battery_todo">防止安卓暂停该应用</string>
+    <string name="action_turn_off">关闭优化</string>
+
+    <!-- 步骤 5：厂商后台行为。%1$s = 品牌，例如 "Realme" -->
+    <string name="step_background_title">后台活动</string>
+    <string name="step_background_done">已开启。%1$s 不会在后台关闭此应用</string>
+    <string name="step_background_todo">除非你允许，否则 %1$s 手机会在后台关闭应用</string>
+    <string name="step_background_restricted">此应用的后台使用受到限制。除非你允许，否则 %1$s 手机会在后台关闭应用</string>
+    <string name="step_background_killed">%1$s 已在后台停止此应用。请允许后台活动以保持运行</string>
+    <string name="step_background_open">点击“打开设置”</string>
+    <string name="action_open_settings">打开设置</string>
+    <string name="action_confirm_background">我已开启</string>
+
+    <string-array name="background_steps_oplus">
+        <item>点击“耗电管理”</item>
+        <item>选择“允许后台活动”</item>
+        <item>如果看到“允许自启动”，也一并开启</item>
+    </string-array>
+    <string-array name="background_steps_vivo">
+        <item>点击“电池”</item>
+        <item>选择“允许后台高耗电”（或“允许后台活动”）</item>
+        <item>在 i 管家 → 应用管理 → 自启动 中开启此应用</item>
+    </string-array>
+    <string-array name="background_steps_xiaomi">
+        <item>开启“自启动”</item>
+        <item>返回，点击“省电策略”</item>
+        <item>选择“无限制”</item>
+    </string-array>
+    <string-array name="background_steps_samsung">
+        <item>点击“电池”</item>
+        <item>选择“不受限制”</item>
+    </string-array>
+    <string-array name="background_steps_default">
+        <item>点击“电池”</item>
+        <item>允许后台使用（不受限制）</item>
+    </string-array>
+
+    <!-- 步骤 6：重启验证 -->
+    <string name="step_restart_title">重启后自动生效</string>
+    <string name="step_restart_done">已通过。上次重启后应用已自行启动</string>
+    <string name="step_restart_failed">上次重启后应用未能自行启动。请检查步骤 5，然后再次重启</string>
+    <string name="step_restart_todo">重启一次手机，然后打开此应用进行确认</string>
+</resources>

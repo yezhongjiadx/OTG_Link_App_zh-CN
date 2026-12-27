@@ -23,7 +23,7 @@ import com.otgon.keeper.core.OtgSwitch;
 import com.otgon.keeper.device.Vendor;
 import com.otgon.keeper.service.OtgKeeperService;
 
-/** Setup checklist. Each step shows whether it's done and, if not, how to fix it. */
+/** 设置检查清单。每一步都会显示是否已完成，以及未完成时如何修复。 */
 public class MainActivity extends Activity {
 
     private static final int STEP_COUNT = 6;
@@ -45,7 +45,7 @@ public class MainActivity extends Activity {
 
         ScrollView scroll = new ScrollView(this);
         scroll.addView(content);
-        // targetSdk 35+ draws edge-to-edge; keep content clear of the system bars.
+        // targetSdk 35+ 默认采用边到边显示；让内容避开系统栏。
         scroll.setOnApplyWindowInsetsListener((v, insets) -> {
             v.setPadding(insets.getSystemWindowInsetLeft(), insets.getSystemWindowInsetTop(),
                     insets.getSystemWindowInsetRight(), insets.getSystemWindowInsetBottom());
@@ -110,7 +110,7 @@ public class MainActivity extends Activity {
         ui.section(getString(R.string.setup_section),
                 getString(R.string.setup_progress, done, STEP_COUNT));
 
-        // 1. One-time ADB grant
+        // 1. 一次性 ADB 授权
         SetupViews.Step step = ui.step(1, permission, getString(R.string.step_permission_title),
                 getString(permission ? R.string.step_permission_done
                         : R.string.step_permission_todo));
@@ -125,7 +125,7 @@ public class MainActivity extends Activity {
                     .button(getString(R.string.action_copy_command), true, v -> copy(command));
         }
 
-        // 2. Keeper on/off
+        // 2. 保活开关
         Switch keeperSwitch = new Switch(this);
         keeperSwitch.setChecked(enabled);
         keeperSwitch.setEnabled(permission);
@@ -141,7 +141,7 @@ public class MainActivity extends Activity {
                                 : R.string.step_keeper_off))
                 .trailing(keeperSwitch);
 
-        // 3. Notification (a foreground service needs one to stay alive)
+        // 3. 通知权限（前台服务需要通知才能保持存活）
         step = ui.step(3, notifications, getString(R.string.step_notification_title),
                 getString(notifications ? R.string.step_notification_done
                         : R.string.step_notification_todo));
@@ -151,7 +151,7 @@ public class MainActivity extends Activity {
                             .putExtra(Settings.EXTRA_APP_PACKAGE, getPackageName())));
         }
 
-        // 4. Android battery optimisation
+        // 4. 安卓电池优化
         step = ui.step(4, batteryExempt, getString(R.string.step_battery_title),
                 getString(batteryExempt ? R.string.step_battery_done
                         : R.string.step_battery_todo));
@@ -162,7 +162,7 @@ public class MainActivity extends Activity {
                             Uri.parse("package:" + getPackageName()))));
         }
 
-        // 5. Vendor background activity / auto-launch
+        // 5. 厂商后台活动 / 自启动
         if (background) {
             ui.step(5, true, getString(R.string.step_background_title),
                     getString(R.string.step_background_done, brand));
@@ -180,7 +180,7 @@ public class MainActivity extends Activity {
                     });
         }
 
-        // 6. Survives a reboot
+        // 6. 重启后仍生效
         int bootText = bootStart ? R.string.step_restart_done
                 : state.hasEverStartedOnBoot() ? R.string.step_restart_failed
                 : R.string.step_restart_todo;
@@ -204,7 +204,7 @@ public class MainActivity extends Activity {
 
     private void copy(String text) {
         getSystemService(ClipboardManager.class)
-                .setPrimaryClip(ClipData.newPlainText("adb command", text));
+                .setPrimaryClip(ClipData.newPlainText("adb 命令", text));
         Toast.makeText(this, R.string.toast_copied, Toast.LENGTH_SHORT).show();
     }
 
