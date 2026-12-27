@@ -862,3 +862,9 @@ https://github.com/Mishra-coder/OTG_Link_App
 <p align="center">
   非官方简体中文汉化分支
 </p>
+
+
+## 🙏 致谢
+
+- **[Mishra-coder](https://github.com/Mishra-coder)**：原项目 [OTG_Link_App](https://github.com/Mishra-coder/OTG_Link_App) 作者
+- **DeepSeek**：协助完成简体中文界面翻译、代码注释汉化及 README 文档本地化
